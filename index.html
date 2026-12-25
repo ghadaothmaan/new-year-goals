@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 Goals</title>
-<meta name="claude:search" content="An interactive 2027 year-goals moodboard. A cluster of ten hand-drawn, animated 3D-style sticker characters (dumbbell, salad bowl, money bag, briefcase, books, paper plane, house, heart, palette, lotus) floats on a bright background that changes color as you hover. Click one to write goals for that area, then scroll to see them collapse into a plan you can tick off. Inspired by agency portfolio hero sections.">
+<title>Stickerly</title>
+<meta name="claude:search" content="An interactive year-goals planner. A cluster of ten hand-drawn, animated 3D-style sticker characters (dumbbell, salad bowl, money bag, briefcase, books, paper plane, house, heart, palette, lotus) floats on a bright background that changes color as you hover. Click one to write goals for that area, then scroll to see them collapse into a plan you can tick off. Inspired by agency portfolio hero sections.">
 <style>
 :root{--ink:#111;--dark:#0a0a0c;--lime:#d3ff5a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     <div class="shade" id="shade"></div>
     <div class="stage" id="stage"></div>
     <div class="corners" id="corners">
-      <div class="logo"><i></i>2027 Goals</div>
+      <div class="logo"><i></i>Stickerly</div>
       <div class="nav-r"><a class="pill lime" href="#plan" style="text-decoration:none;color:inherit">MAKE IT HAPPEN</a></div>
       <div class="tc">Small habits,<br> big year.<br> Pick a sticker<br> and set your goals.</div>
     </div>
@@ -184,7 +184,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 </style>
 
 <section class="plan" id="plan">
-  <div class="eyebrow">Your 2027</div>
+  <div class="eyebrow">Your year</div>
   <h2>The plan, so far</h2>
   <div class="sum"><div class="bar"><b id="bar"></b></div><span id="count">0 of 0 done</span></div>
   <div class="grid" id="grid"></div>
@@ -363,7 +363,7 @@ const svg=k=>`<img src="${IMG[k]}" alt="" draggable="false" decoding="async">`;
 
 /* ---------- content ---------- */
 const ITEMS=[
- {id:'dino',label:'Strong body',title:'Body & fitness',q:'How do you want to feel in your body by December 2027?',bg:'#fcb433',c:'#fcb433',x:10,y:52,s:56,r:0,dp:22},
+ {id:'dino',label:'Strong body',title:'Body & fitness',q:'How do you want to feel in your body by the end of the year?',bg:'#fcb433',c:'#fcb433',x:10,y:52,s:56,r:0,dp:22},
  {id:'salad',label:'Eat healthy',title:'Nutrition',q:'What will you eat more of, or less of?',bg:'#a8e63a',c:'#a8e63a',x:27,y:37,s:37,r:5,dp:34},
  {id:'money',label:'Money moves',title:'Money',q:'What do you want to save, earn or pay off?',bg:'#fc4983',c:'#ff7aa8',x:38,y:65,s:40,r:-5,dp:18},
  {id:'briefcase',label:'Career ladder',title:'Career',q:'Where do you want your work to be a year from now?',bg:'#3d8bff',c:'#7db3ff',x:52,y:36,s:39,r:7,dp:30},
@@ -375,7 +375,7 @@ const N=ITEMS.length;
 function onCol(h){const v=[1,3,5].map(k=>{let c=parseInt(h.substr(k,2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]<.3?'#fff':'#0a0a0c'}
 
 /* ---------- storage ---------- */
-const KEY='goals2027_v1';
+const KEY='stickerly_v1';
 let mem={};
 function load(){try{const r=localStorage.getItem(KEY);if(r)mem=JSON.parse(r)||{}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}}
