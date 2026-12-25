@@ -543,5 +543,29 @@ document.getElementById('msave').addEventListener('click',()=>{
   mem[it.id]=next;save();renderPlan();closeModal();
 });
 </script>
+<style>
+#fs{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#d9d9d9;text-align:center;padding:20px;font-family:inherit;color:#0a0a0c}
+#fs.on{display:flex}
+#fs .row{display:flex;align-items:center;justify-content:center;gap:0}
+#fs .row img{height:clamp(64px,26vw,120px);width:auto;margin:0 -8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+#fs b{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(20px,6.4vw,30px);line-height:1}
+#fs a{display:inline-block;background:var(--lime,#dcff6b);color:#0a0a0c;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:14px;line-height:1.2;padding:13px 20px;border-radius:999px}
+</style>
+<div id="fs"><div class="row" id="fsrow"></div><b>Best played full screen</b><a id="fsa" href="#" target="_blank" rel="noopener">Open prototype</a></div>
+<script>
+(function(){
+  try{
+    var inFrame=window.self!==window.top;
+    function chk(){
+      var w=innerWidth,h=innerHeight,small=inFrame&&w<700&&h<w*1.25;
+      var el=document.getElementById('fs');if(el)el.classList.toggle('on',small);
+    }
+    var row=document.getElementById('fsrow');
+    ['dino','money','books'].forEach(function(k){if(IMG[k]){var i=new Image();i.src=IMG[k];row.appendChild(i)}});
+    var a=document.getElementById('fsa');a.href=(location.protocol==='http:'||location.protocol==='https:')?location.href.split('#')[0]:'#';
+    chk();addEventListener('resize',chk);
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
