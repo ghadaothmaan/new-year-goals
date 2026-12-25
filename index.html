@@ -546,8 +546,12 @@ document.getElementById('msave').addEventListener('click',()=>{
 <style>
 #fs{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#d9d9d9;text-align:center;padding:20px;font-family:inherit;color:#0a0a0c}
 #fs.on{display:flex}
-#fs .row{display:flex;align-items:center;justify-content:center;gap:0}
-#fs .row img{height:clamp(64px,26vw,120px);width:auto;margin:0 -8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+#fs .row{position:relative;width:min(78vw,320px);height:min(46vw,190px);margin-bottom:6px}
+#fs .row img{position:absolute;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+#fs .row .globe{height:52%;left:28%;top:-1%;z-index:1;transform:rotate(-6deg)}
+#fs .row .dino{height:88%;left:-2%;bottom:0;z-index:2;transform:rotate(-4deg)}
+#fs .row .pig{height:62%;left:35%;bottom:-2%;z-index:3}
+#fs .row .pal{height:50%;right:2%;bottom:12%;z-index:2;transform:rotate(8deg)}
 #fs b{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(20px,6.4vw,30px);line-height:1}
 #fs a{display:inline-block;background:var(--lime,#dcff6b);color:#0a0a0c;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:14px;line-height:1.2;padding:13px 20px;border-radius:999px}
 </style>
@@ -561,7 +565,7 @@ document.getElementById('msave').addEventListener('click',()=>{
       var el=document.getElementById('fs');if(el)el.classList.toggle('on',small);
     }
     var row=document.getElementById('fsrow');
-    ['dino','money','books'].forEach(function(k){if(IMG[k]){var i=new Image();i.src=IMG[k];row.appendChild(i)}});
+    [['plane','globe'],['dino','dino'],['money','pig'],['palette','pal']].forEach(function(p){if(IMG[p[0]]){var i=new Image();i.src=IMG[p[0]];i.className=p[1];row.appendChild(i)}});
     var a=document.getElementById('fsa');a.href=(location.protocol==='http:'||location.protocol==='https:')?location.href.split('#')[0]:'#';
     chk();addEventListener('resize',chk);
   }catch(e){}
