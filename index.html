@@ -546,14 +546,15 @@ document.getElementById('msave').addEventListener('click',()=>{
 <style>
 #fs{position:fixed;inset:0;z-index:99999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#d9d9d9;text-align:center;padding:20px;font-family:inherit;color:#0a0a0c}
 #fs.on{display:flex}
-#fs .row{position:relative;width:min(78vw,320px);height:min(46vw,190px);margin-bottom:6px}
+#fs .row{position:relative;width:320px;height:190px;flex:none;transform-origin:center center}
 #fs .row img{position:absolute;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
-#fs .row .globe{height:52%;left:28%;top:-1%;z-index:1;transform:rotate(-6deg)}
-#fs .row .dino{height:88%;left:-2%;bottom:0;z-index:2;transform:rotate(-4deg)}
-#fs .row .pig{height:62%;left:35%;bottom:-2%;z-index:3}
-#fs .row .pal{height:50%;right:2%;bottom:12%;z-index:2;transform:rotate(8deg)}
-#fs b{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(20px,6.4vw,30px);line-height:1}
-#fs a{display:inline-block;background:var(--lime,#dcff6b);color:#0a0a0c;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:14px;line-height:1.2;padding:13px 20px;border-radius:999px}
+#fs .row .globe{height:99px;left:90px;top:-2px;z-index:1;transform:rotate(-6deg)}
+#fs .row .dino{height:167px;left:-6px;bottom:0;z-index:2;transform:rotate(-4deg)}
+#fs .row .pig{height:118px;left:112px;bottom:-4px;z-index:3}
+#fs .row .pal{height:95px;right:6px;bottom:23px;z-index:2;transform:rotate(8deg)}
+#fs.short b{display:none}
+#fs b{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:15px;line-height:1.1}
+#fs a{display:inline-block;background:var(--lime,#dcff6b);color:#0a0a0c;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;font-size:12px;line-height:1.2;padding:10px 16px;border-radius:999px}
 </style>
 <div id="fs"><div class="row" id="fsrow"></div><b>Best played full screen</b><a id="fsa" href="#" target="_blank" rel="noopener">Open prototype</a></div>
 <script>
@@ -562,7 +563,13 @@ document.getElementById('msave').addEventListener('click',()=>{
     var inFrame=window.self!==window.top;
     function chk(){
       var w=innerWidth,h=innerHeight,small=inFrame&&w<700&&h<w*1.25;
-      var el=document.getElementById('fs');if(el)el.classList.toggle('on',small);
+      var el=document.getElementById('fs');if(!el)return;
+      el.classList.toggle('on',small);
+      var short=h<200;el.classList.toggle('short',short);
+      var avail=h-(short?84:122);
+      var s=Math.max(.35,Math.min(1,(w-24)/320,avail/190));
+      row.style.transform='scale('+s+')';
+      row.style.margin=(-(1-s)*95)+'px '+(-(1-s)*160)+'px';
     }
     var row=document.getElementById('fsrow');
     [['plane','globe'],['dino','dino'],['money','pig'],['palette','pal']].forEach(function(p){if(IMG[p[0]]){var i=new Image();i.src=IMG[p[0]];i.className=p[1];row.appendChild(i)}});
